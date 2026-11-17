@@ -1,0 +1,24 @@
+{
+  "name": "@jive-sh/extension",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "The Jive browser extension: a panel that signs this machine in to Jive through the Jive daemon, and connects an npm account to Jive from the person's own signed-in npm session.",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test",
+    "audit": "tsc --noEmit -p tsconfig.json && bun test"
+  },
+  "dependencies": {
+    "effect": "4.0.6"
+  },
+  "devDependencies": {
+    "@effect/platform-bun": "4.0.6",
+    "@types/bun": "^1.3.14",
+    "@types/chrome": "^0.1.27",
+    "playwright-core": "1.64.1",
+    "typescript": "^5.9.3"
+  }
+}
