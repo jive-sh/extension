@@ -40,6 +40,10 @@ const answer = Effect.fn(function* (asked: SecurityKeyPageAsk) {
   return { ...reply, requestId: asked.requestId };
 });
 
+chrome.action.onClicked.addListener(() => {
+  void chrome.tabs.create({ url: chrome.runtime.getURL("panel.html") });
+});
+
 chrome.runtime.onMessage.addListener((message: unknown, _sender, sendResponse) => {
   if (!isSecurityKeyPageAsk(message)) return false;
   const asked = message;

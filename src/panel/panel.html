@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Connections</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 24px; }
+      dl { display: grid; grid-template-columns: max-content auto; gap: 8px 16px; align-items: baseline; }
+      dt { font-weight: 600; }
+      dd { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <dl>
+      <dt>System</dt><dd>GitHub</dd>
+      <dt>Organizations</dt><dd id="organizations"></dd>
+      <dt>Account</dt><dd id="account"></dd>
+    </dl>
+    <button id="connect" disabled>Connect GitHub</button>
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

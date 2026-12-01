@@ -1,7 +1,9 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EXTENSION_PUBLIC_KEY } from "@jive-sh/jive";
+import { REDIRECT_PERMISSIONS } from "../src/connect-host/interface";
+import { version } from "../package.json";
 
 /**
  * Writes the unpacked extension into `dist/`: the service worker, the isolated relay, the page script, and a
@@ -16,6 +18,7 @@ mkdirSync(dist, { recursive: true });
 
 const built = await Bun.build({
   entrypoints: [
+    join(here, "..", "src", "panel", "panel.ts"),
     join(here, "..", "src", "security-key", "background.ts"),
     join(here, "..", "src", "security-key", "bridge.ts"),
     join(here, "..", "src", "security-key", "page.ts"),
@@ -36,10 +39,14 @@ if (!built.success) {
 const manifest = {
   manifest_version: 3,
   name: "Jive",
-  version: "0.1.0",
+  version,
   key: EXTENSION_PUBLIC_KEY,
   permissions: ["nativeMessaging"],
+  // Only where a system sends the browser back after a sign-in, asked for by the click that starts one. Never
+  // webNavigation or tabs, which see every page. Optional, so an update adding it doesn't disable the extension.
+  optional_host_permissions: REDIRECT_PERMISSIONS,
   background: { service_worker: "background.js", type: "module" },
+  action: { default_title: "Connections" },
   content_scripts: [
     {
       matches: ["https://www.npmjs.com/*", "https://npmjs.com/*"],
@@ -55,4 +62,5 @@ const manifest = {
   ],
 };
 
+copyFileSync(join(here, "..", "src", "panel", "panel.html"), join(dist, "panel.html"));
 writeFileSync(join(dist, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
