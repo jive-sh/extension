@@ -36,6 +36,10 @@ if (!built.success) {
   process.exit(1);
 }
 
+/** Jive's mark at each size Chrome asks for, from `src/icons`. */
+const ICON_SIZES = [16, 32, 48, 128];
+const ICONS = Object.fromEntries(ICON_SIZES.map((size) => [String(size), `icons/jive-${size}.png`]));
+
 const manifest = {
   manifest_version: 3,
   name: "Jive",
@@ -46,7 +50,8 @@ const manifest = {
   // webNavigation or tabs, which see every page. Optional, so an update adding it doesn't disable the extension.
   optional_host_permissions: REDIRECT_PERMISSIONS,
   background: { service_worker: "background.js", type: "module" },
-  action: { default_title: "Connections" },
+  icons: ICONS,
+  action: { default_title: "Connections", default_icon: ICONS },
   content_scripts: [
     {
       matches: ["https://www.npmjs.com/*", "https://npmjs.com/*"],
@@ -63,4 +68,6 @@ const manifest = {
 };
 
 copyFileSync(join(here, "..", "src", "panel", "panel.html"), join(dist, "panel.html"));
+mkdirSync(join(dist, "icons"), { recursive: true });
+for (const size of ICON_SIZES) copyFileSync(join(here, "..", "src", "icons", `jive-${size}.png`), join(dist, "icons", `jive-${size}.png`));
 writeFileSync(join(dist, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
